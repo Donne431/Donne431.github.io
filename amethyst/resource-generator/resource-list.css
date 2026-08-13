@@ -1,0 +1,56 @@
+/*
+ * resource-list.css
+ * ------------------------------------------------------------
+ * Необязательный, но рекомендуемый стиль для блока "Требуемые
+ * ресурсы", который добавляют либо статический экспорт из
+ * generator.html, либо живой embed.js. Подключите этот файл
+ * на страницах схематик, либо перенесите правила в свой общий
+ * CSS — они не зависят от остального сайта.
+ * ------------------------------------------------------------
+ */
+.required-resources {
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.required-resources h3 {
+  margin: 0 0 .75rem;
+  font-size: 1rem;
+  letter-spacing: .03em;
+}
+
+.resource-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.resource-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .4rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: .9rem;
+}
+
+.resource-item:last-child {
+  border-bottom: none;
+}
+
+.resource-count {
+  font-weight: 700;
+  opacity: .85;
+}
+
+.resource-loading,
+.resource-error {
+  font-size: .85rem;
+  opacity: .7;
+}
+
+.resource-error {
+  color: #d9776a;
+}

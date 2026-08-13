@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Генератор требуемых ресурсов — Create схематики</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blueprint: #172130;
+    --blueprint-line: #24344a;
+    --panel: #1d2a3d;
+    --brass: #c9a227;
+    --brass-dim: #8a7127;
+    --copper: #b3703a;
+    --ink: #dbe4f0;
+    --ink-dim: #8fa1ba;
+    --good: #7fae6a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--blueprint-line) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--blueprint-line) 1px, transparent 1px) 0 0/40px 40px,
+      var(--blueprint);
+    color:var(--ink);
+    font-family:'JetBrains Mono', monospace;
+    min-height:100vh;
+  }
+  header{
+    padding:2.5rem 1.5rem 1.5rem;
+    text-align:center;
+    border-bottom:1px solid var(--blueprint-line);
+  }
+  header .eyebrow{
+    letter-spacing:.25em;
+    text-transform:uppercase;
+    color:var(--brass);
+    font-size:.7rem;
+    margin-bottom:.6rem;
+  }
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(1.6rem, 4vw, 2.4rem);
+    margin:0 0 .5rem;
+    color:#f2e9d8;
+  }
+  header p{ color:var(--ink-dim); max-width:38rem; margin:.5rem auto 0; font-size:.9rem; }
+
+  main{ max-width:56rem; margin:0 auto; padding:2rem 1.5rem 4rem; }
+
+  .dropzone{
+    border:2px dashed var(--brass-dim);
+    border-radius:6px;
+    padding:2.5rem 1.5rem;
+    text-align:center;
+    cursor:pointer;
+    background:var(--panel);
+    transition:border-color .15s, background .15s;
+  }
+  .dropzone.drag{ border-color:var(--brass); background:#22314a; }
+  .dropzone strong{ color:var(--brass); font-family:'Space Grotesk', sans-serif; }
+  .dropzone input{ display:none; }
+  .gear{ font-size:1.8rem; display:block; margin-bottom:.5rem; opacity:.8; }
+
+  #status{ margin-top:1rem; font-size:.85rem; color:var(--ink-dim); min-height:1.2em; }
+  #status.error{ color:#d9776a; }
+
+  section.results{ margin-top:2rem; display:none; }
+  .summary{
+    display:flex; gap:1.5rem; flex-wrap:wrap;
+    background:var(--panel); border:1px solid var(--blueprint-line);
+    border-radius:6px; padding:1rem 1.25rem; margin-bottom:1.25rem;
+  }
+  .summary div{ font-size:.8rem; color:var(--ink-dim); }
+  .summary strong{ display:block; color:var(--brass); font-size:1.1rem; font-family:'Space Grotesk',sans-serif; }
+
+  table{ width:100%; border-collapse:collapse; background:var(--panel); border-radius:6px; overflow:hidden; }
+  thead th{
+    text-align:left; font-size:.7rem; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--ink-dim); padding:.7rem .9rem; border-bottom:1px solid var(--blueprint-line);
+  }
+  tbody td{ padding:.55rem .9rem; border-bottom:1px solid var(--blueprint-line); font-size:.88rem; }
+  tbody tr:last-child td{ border-bottom:none; }
+  td.count{ color:var(--brass); text-align:right; font-weight:700; width:5rem; }
+  td.id{ color:var(--ink-dim); font-size:.72rem; }
+
+  .actions{ display:flex; gap:.75rem; margin-top:1.25rem; flex-wrap:wrap; }
+  button{
+    font-family:'JetBrains Mono', monospace;
+    background:var(--copper); color:#1a1208; border:none;
+    padding:.65rem 1.1rem; border-radius:4px; cursor:pointer; font-weight:700;
+    font-size:.85rem;
+  }
+  button.secondary{ background:transparent; color:var(--brass); border:1px solid var(--brass-dim); }
+  button:hover{ filter:brightness(1.1); }
+
+  textarea#exportBox{
+    width:100%; margin-top:1rem; min-height:10rem; display:none;
+    background:#0f1723; color:var(--good); border:1px solid var(--blueprint-line);
+    border-radius:6px; padding:.8rem; font-family:'JetBrains Mono',monospace; font-size:.78rem;
+  }
+
+  footer{ text-align:center; color:var(--ink-dim); font-size:.75rem; padding:2rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Create · Инструмент сайта схематик</div>
+  <h1>Генератор требуемых ресурсов</h1>
+  <p>Загрузите файл схематики <code>.nbt</code> — инструмент разберёт его прямо в браузере
+     (ничего не отправляется на сервер) и посчитает, сколько и каких блоков нужно.</p>
+</header>
+
+<main>
+  <div class="dropzone" id="dropzone">
+    <span class="gear">⚙</span>
+    <strong>Перетащите .nbt файл сюда</strong><br>
+    или нажмите, чтобы выбрать файл
+    <input type="file" id="fileInput" accept=".nbt">
+  </div>
+  <div id="status"></div>
+
+  <section class="results" id="results">
+    <div class="summary" id="summary"></div>
+
+    <table>
+      <thead>
+        <tr><th>Блок</th><th>Идентификатор</th><th style="text-align:right">Кол-во</th></tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+
+    <div class="actions">
+      <button id="exportBtn">Экспортировать как HTML</button>
+      <button class="secondary" id="copyBtn" style="display:none">Скопировать</button>
+    </div>
+    <textarea id="exportBox" readonly></textarea>
+  </section>
+</main>
+
+<footer>Работает полностью локально в браузере · часть отдельной папки resource-generator</footer>
+
+<script src="nbt-parser.js"></script>
+<script src="block-catalog.js"></script>
+<script src="resource-calculator.js"></script>
+<script>
+(function () {
+  const dropzone = document.getElementById("dropzone");
+  const fileInput = document.getElementById("fileInput");
+  const status = document.getElementById("status");
+  const results = document.getElementById("results");
+  const summaryEl = document.getElementById("summary");
+  const tableBody = document.getElementById("tableBody");
+  const exportBtn = document.getElementById("exportBtn");
+  const copyBtn = document.getElementById("copyBtn");
+  const exportBox = document.getElementById("exportBox");
+
+  let lastResources = null;
+
+  dropzone.addEventListener("click", () => fileInput.click());
+  dropzone.addEventListener("dragover", (e) => { e.preventDefault(); dropzone.classList.add("drag"); });
+  dropzone.addEventListener("dragleave", () => dropzone.classList.remove("drag"));
+  dropzone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    dropzone.classList.remove("drag");
+    if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener("change", () => {
+    if (fileInput.files.length) handleFile(fileInput.files[0]);
+  });
+
+  async function handleFile(file) {
+    status.className = "";
+    status.textContent = "Разбираю «" + file.name + "»…";
+    results.style.display = "none";
+    exportBox.style.display = "none";
+    copyBtn.style.display = "none";
+
+    try {
+      const schematic = await NbtParser.parseSchematicFile(file);
+      const resources = ResourceCalculator.calculateResources(schematic);
+      const summary = ResourceCalculator.summarize(schematic, resources);
+      renderResults(resources, summary);
+      lastResources = resources;
+      status.textContent = "Готово: " + file.name;
+    } catch (err) {
+      status.classList.add("error");
+      status.textContent = "Ошибка: " + err.message;
+      console.error(err);
+    }
+  }
+
+  function renderResults(resources, summary) {
+    summaryEl.innerHTML =
+      '<div><strong>' + summary.size.join(" × ") + '</strong>размер (X×Y×Z)</div>' +
+      '<div><strong>' + summary.totalBlocks + '</strong>всего блоков</div>' +
+      '<div><strong>' + summary.uniqueTypes + '</strong>типов ресурсов</div>';
+
+    tableBody.innerHTML = resources.map((r) =>
+      '<tr><td>' + escapeHtml(r.name) + '</td><td class="id">' + escapeHtml(r.id) + '</td><td class="count">' + r.count + '</td></tr>'
+    ).join("");
+
+    results.style.display = "block";
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  exportBtn.addEventListener("click", () => {
+    if (!lastResources) return;
+    const html = buildExportHtml(lastResources);
+    exportBox.value = html;
+    exportBox.style.display = "block";
+    copyBtn.style.display = "inline-block";
+  });
+
+  copyBtn.addEventListener("click", async () => {
+    await navigator.clipboard.writeText(exportBox.value);
+    copyBtn.textContent = "Скопировано!";
+    setTimeout(() => (copyBtn.textContent = "Скопировать"), 1500);
+  });
+
+  // Статический блок, который можно вставить прямо в страницу схематики.
+  // Классы совпадают с тем, что использует embed.js, поэтому один и тот же
+  // CSS можно переиспользовать для обоих способов встраивания.
+  function buildExportHtml(resources) {
+    const rows = resources.map((r) =>
+      '    <li class="resource-item"><span class="resource-name">' + escapeHtml(r.name) +
+      '</span><span class="resource-count">' + r.count + '</span></li>'
+    ).join("\n");
+
+    return (
+      '<div class="required-resources">\n' +
+      '  <h3>Требуемые ресурсы</h3>\n' +
+      '  <ul class="resource-list">\n' +
+      rows + "\n" +
+      "  </ul>\n" +
+      "</div>"
+    );
+  }
+})();
+</script>
+</body>
+</html>

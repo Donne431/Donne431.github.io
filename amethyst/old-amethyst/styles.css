@@ -1,0 +1,597 @@
+/* Переменные из config.css */
+:root {
+    --dark-color: #24272b;
+    --dark-text-color: #fff;
+    --light-color: #34393e;
+    --light-text-color: #fff;
+    --button-color: #24272b;
+    --button-text-color: #fff;
+    --button-hover-color: #2b6ed9;
+    --button-hover-text-color: #fff;
+    --button2-color: #fff;
+    --button2-text-color: #24272b;
+    --button2-hover-color: #fff;
+    --button2-hover-text-color: #2b6ed9;
+    --info-color: #4bb4f1;
+}
+
+/* Сброс стилей */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Lexend', sans-serif;
+}
+
+/* Кастомный скроллбар */
+::-webkit-scrollbar {
+    width: 15px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--light-color);
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.2) inset;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--dark-color);
+    border-radius: 8px;
+    border: 3px solid var(--light-color);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--button-hover-color);
+}
+
+/* Основной фон и текст */
+body {
+    background-color: var(--light-color);
+    color: var(--light-text-color);
+    padding: 20px;
+}
+
+/* Контейнер */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Заголовок */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    background-color: var(--dark-color);
+    padding: 20px;
+    border-radius: 1em;
+}
+
+header h1 {
+    font-size: 4em;
+    color: var(--info-color);
+}
+
+header .header-subtitle {
+    font-size: 1.2em;
+    color: var(--dark-text-color);
+    margin-top: 10px;
+}
+
+@media (max-width: 1200px) {
+    header h1 {
+        font-size: 2.5em;
+    }
+    header .header-subtitle {
+        font-size: 1em;
+    }
+}
+
+/* Секция фильтров */
+.filter-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+    align-items: center;
+    background-color: var(--dark-color);
+    padding: 15px;
+    border-radius: 1em;
+}
+
+.filter-section input {
+    padding: 10px 25px;
+    font-size: 1em;
+    border: none;
+    background-color: var(--light-color);
+    color: var(--light-text-color);
+    border-radius: 1em;
+    width: 200px;
+}
+
+/* Список тегов */
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag {
+    padding: 10px 25px;
+    background-color: var(--light-color);
+    color: var(--button-text-color);
+    border-radius: 1em;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.tag:hover {
+    background-color: var(--button-hover-color);
+    color: var(--button-hover-text-color);
+}
+
+.tag.active {
+    background-color: var(--info-color);
+}
+
+/* Сетка схем */
+.schematics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18em, 1fr));
+    gap: 20px;
+}
+
+@media (max-width: 1200px) {
+    .schematics-grid {
+        grid-template-columns: repeat(auto-fill, minmax(13em, 1fr));
+    }
+}
+
+/* Карточка схемы */
+.schematic-card {
+    background-color: var(--dark-color);
+    border-radius: 1em;
+    padding: 1em;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.schematic-card:hover {
+    transform: scale(1.1);
+}
+
+.schematic-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 1em;
+}
+
+.schematic-card img:hover {
+    filter: drop-shadow(0.5rem 0.5rem 0.25rem rgba(0, 0, 0, 0.2));
+}
+
+.schematic-card .content {
+    padding: 15px;
+}
+
+.schematic-card h3 {
+    font-size: 1.5em;
+    color: var(--dark-text-color);
+    margin-bottom: 10px;
+}
+
+.schematic-card p {
+    font-size: 0.9em;
+    color: var(--dark-text-color);
+    margin-bottom: 10px;
+}
+
+.schematic-card .tags {
+    font-size: 0.8em;
+    color: var(--info-color);
+    margin-bottom: 10px;
+}
+
+/* Кнопка "Открыть" */
+.schematic-card .open-button {
+    padding: 10px 25px;
+    background: var(--button2-color);
+    color: var(--button2-text-color);
+    display: inline-block;
+    border-radius: 1em;
+    transition: all 0.3s;
+    text-decoration: none;
+}
+
+.schematic-card .open-button:hover {
+    background: var(--button2-hover-color);
+    color: var(--button2-hover-text-color);
+}
+
+/* Форма добавления */
+.add-form {
+    margin-top: 30px;
+    background-color: var(--dark-color);
+    padding: 20px;
+    border-radius: 1em;
+}
+
+.add-form h2 {
+    font-size: 1.5em;
+    color: var(--dark-text-color);
+    margin-bottom: 20px;
+}
+
+.add-form input,
+.add-form textarea {
+    width: 100%;
+    padding: 10px 25px;
+    margin-bottom: 15px;
+    border: none;
+    background-color: var(--light-color);
+    color: var(--light-text-color);
+    border-radius: 1em;
+    resize: vertical;
+}
+
+.add-form textarea {
+    min-height: 100px;
+}
+
+.add-form button {
+    padding: 10px 25px;
+    background: var(--button-color);
+    color: var(--button-text-color);
+    border: none;
+    border-radius: 1em;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.add-form button:hover {
+    background: var(--button-hover-color);
+    color: var(--button-hover-text-color);
+}
+
+/* Стили для schematic.html */
+.schematic-details {
+    background-color: var(--dark-color);
+    padding: 20px;
+    border-radius: 1em;
+    margin-bottom: 30px;
+}
+
+.schematic-details h2 {
+    font-size: 2em;
+    color: var(--info-color);
+    margin-bottom: 15px;
+}
+
+.schematic-details .description {
+    font-size: 1em;
+    color: var(--dark-text-color);
+}
+
+.schematic-details .tags {
+    font-size: 0.9em;
+    color: var(--info-color);
+    margin-bottom: 20px;
+}
+
+/* Раздел изображений */
+.schematic-details .images-section {
+    margin-bottom: 30px;
+}
+
+.schematic-details .images-section h3 {
+    font-size: 1.5em;
+    color: var(--dark-text-color);
+    margin-bottom: 15px;
+}
+
+.schematic-details .images-section .image-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.schematic-details .images-section img {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    border-radius: 1em;
+    object-fit: cover;
+    cursor: pointer;
+}
+
+.schematic-details .images-section img:hover {
+    filter: drop-shadow(0.5rem 0.5rem 0.25rem rgba(0, 0, 0, 0.2));
+}
+
+/* Лайтбокс */
+.lightbox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.lightbox.active {
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 1em;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* Кнопки навигации лайтбокса */
+.lightbox-nav {
+    display: none;
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background-color: var(--button-color);
+    color: var(--button-text-color);
+    border: none;
+    border-radius: 1em;
+    cursor: pointer;
+    font-size: 1.2em;
+    transition: all 0.3s;
+    box-shadow: 0 0.2rem 0.5rem rgba(0, 0, 0, 0.3);
+}
+
+.lightbox-nav:hover {
+    background-color: var(--button-hover-color);
+    color: var(--button-hover-text-color);
+}
+
+.lightbox-nav.prev {
+    left: 20px;
+}
+
+.lightbox-nav.next {
+    right: 20px;
+}
+
+@media (max-width: 600px) {
+    .lightbox-nav {
+        width: 32px;
+        height: 32px;
+        font-size: 1em;
+    }
+    .lightbox-nav.prev {
+        left: 10px;
+    }
+    .lightbox-nav.next {
+        right: 10px;
+    }
+}
+
+/* Раздел требуемых ресурсов */
+.schematic-details .resources-section {
+    margin-bottom: 30px;
+}
+
+.schematic-details .resources-section h3 {
+    font-size: 1.5em;
+    color: var(--dark-text-color);
+    margin-bottom: 15px;
+}
+
+.schematic-details .resources-section ul {
+    list-style: disc;
+    padding-left: 20px;
+}
+
+.schematic-details .resources-section li {
+    font-size: 1em;
+    color: var(--dark-text-color);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: normal;
+    justify-content: flex-start;
+}
+
+.schematic-details .resources-section li img {
+    width: 2em;
+    height: 2em;
+    object-fit: contain;
+}
+
+/* Раздел требуемых модов */
+.schematic-details .mods-section {
+    margin-bottom: 30px;
+}
+
+.schematic-details .mods-section h3 {
+    font-size: 1.5em;
+    color: var(--dark-text-color);
+    margin-bottom: 15px;
+}
+
+.schematic-details .mods-section ul {
+    list-style: disc;
+    padding-left: 20px;
+}
+
+.schematic-details .mods-section li {
+    font-size: 1em;
+    color: var(--dark-text-color);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: normal;
+    justify-content: flex-start;
+}
+
+.schematic-details .mods-section li img {
+    width: 2em;
+    height: 2em;
+    object-fit: contain;
+}
+
+/* Раздел ссылок на скачивание */
+.schematic-details .downloads-section {
+    margin-bottom: 30px;
+}
+
+.schematic-details .downloads-section h3 {
+    font-size: 1.5em;
+    color: var(--dark-text-color);
+    margin-bottom: 15px;
+}
+
+.schematic-details .downloads-section ul {
+    list-style: disc;
+    padding-left: 20px;
+}
+
+.schematic-details .downloads-section li {
+    font-size: 1em;
+    color: var(--dark-text-color);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: normal;
+    justify-content: flex-start;
+}
+
+.schematic-details .downloads-section a {
+    color: var(--info-color);
+    text-decoration: none;
+    font-size: 1em;
+    transition: all 0.3s;
+}
+
+.schematic-details .downloads-section a:hover {
+    color: var(--button-hover-color);
+}
+
+.schematic-details .downloads-section .description {
+    font-size: 0.9em;
+    color: var(--dark-text-color);
+    margin-left: 10px;
+}
+
+.schematic-details .downloads-section li img {
+    width: 2em;
+    height: 2em;
+    object-fit: contain;
+}
+
+/* Кнопка "Назад" */
+.back-button {
+    padding: 10px 25px;
+    background: var(--button-color);
+    color: var(--button-text-color);
+    border: none;
+    border-radius: 1em;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1em;
+}
+
+.back-button:hover {
+    background: var(--button-hover-color);
+    color: var(--button-hover-text-color);
+}
+
+/* Категории тегов */
+.tag-category {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.tag-category h4 {
+    color: var(--info-color);
+    margin-bottom: 8px;
+    font-size: 1.1em;
+    border-bottom: 1px solid rgba(75, 180, 241, 0.3);
+    padding-bottom: 4px;
+}
+
+.tag-list-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+    .filter-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .filter-section input {
+        width: 100%;
+    }
+
+    .schematic-details .images-section img {
+        max-width: 100%;
+    }
+
+    .schematic-details h2 {
+        font-size: 1.5em;
+    }
+
+    .lightbox img {
+        max-width: 95vw;
+        max-height: 95vh;
+    }
+
+    .tag-category {
+        margin-bottom: 22px;
+    }
+        
+    .tag-category h4 {
+        font-size: 1em;
+    }
+}
+
+@media (max-width: 600px) {
+    .schematic-card img {
+        height: 300px;
+    }
+
+    .schematic-card h3 {
+        font-size: 1.1em;
+    }
+
+    .add-form input,
+    .add-form textarea {
+        padding: 8px;
+    }
+
+    .lightbox img {
+        max-width: 98vw;
+        max-height: 98vh;
+    }
+}
