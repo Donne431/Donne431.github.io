@@ -23,7 +23,7 @@ const translations = {
       },
       index: {
         about_me: 'About me',
-        bio: "Hi, my nickname is Donne431, I just a guy, who love made a modifications for games. I'm 17 years old, and I'm from Crimea (demi-island washed by the Black and Azov Sea), Russia. I also like to create almost any content for Minecraft, that is: mods, resource packs, datapacks.",
+        bio: "Hi, my nickname is Donne431, I just a guy, who love made a modifications for games. I'm 18 years old, and I'm from Crimea (demi-island washed by the Black and Azov Sea), Russia. I also like to create almost any content for Minecraft, that is: mods, resource packs, datapacks.",
         partners: 'Partners',
         partners_info: 'With regard to the partnership, write to the Discord personal account (@Donne431).',
         support: 'Support me by donating',
@@ -186,7 +186,7 @@ const translations = {
       },
       index: {
         about_me: 'Обо мне',
-        bio: 'Привет, мой никнейм - Donne431, я просто чел, который любит делать модификации для игр. Мне 17 лет, я с Крыма (полуостров, омываемый Чёрным и Азовским морем), Россия. Я также люблю создавать почти любой контент для Minecraft, к примеру: моды, ресурспаки, датапаки.',
+        bio: 'Привет, мой никнейм - Donne431, я просто чел, который любит делать модификации для игр. Мне 18 лет, я с Крыма (полуостров, омываемый Чёрным и Азовским морем), Россия. Я также люблю создавать почти любой контент для Minecraft, к примеру: моды, ресурспаки, датапаки.',
         partners: 'Партнёры',
         partners_info: 'Если у вас есть предложение сотрудничать, тогда напишите мне на мой персональный дискорд аккаунт (@Donne431).',
         support: 'Поддержите меня донатом',
