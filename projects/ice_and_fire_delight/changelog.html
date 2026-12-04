@@ -64,7 +64,6 @@
         <img class="locked" src="https://img.shields.io/curseforge/dt/1002304?style=for-the-badge&logo=curseforge&logoColor=E04E14&label=%20&labelColor=000&color=E04E14" alt="">
       </p>
       <p align="center" style="color:#fff">
-        <img class="locked" src="../../img/mcreator.png" alt="" width="200" height="59">
         <img class="locked" src="../../img/status/supported.png" alt="" width="200" height="59">
       </p>
       <p align="center" style="color:#fff">
@@ -80,7 +79,7 @@
       <a href="../../projects/ice_and_fire_delight/index.html" class="btn"><i class="fa-solid fa-book-open"></i> Description</a>
       <!--<a href="../../projects/ice_and_fire_delight/QaA.html" class="btn"><i class="fa-solid fa-book-open"></i> Q&A</a>-->
       <a href="../../projects/ice_and_fire_delight/compatible-mods.html" class="btn"><i class="fa-solid fa-list-ul"></i> Compatible mods</a>
-      <a href="../../projects/ice_and_fire_delight/incompatible-mods.html" class="btn"><i class="fa-solid fa-list-ul"></i> Incompatible mods</a>
+      <!--<a href="../../projects/ice_and_fire_delight/incompatible-mods.html" class="btn"><i class="fa-solid fa-list-ul"></i> Incompatible mods</a>-->
       <a href="../../projects/ice_and_fire_delight/changelog.html" class="btn"><i class="fa-solid fa-bars-staggered"></i> Changelog</a>
       <a href="../../projects/ice_and_fire_delight/spoilers.html" class="btn"><i class="fa-solid fa-bars-staggered"></i> Spoilers</a>
       <a href="../../projects/ice_and_fire_delight/download.html" class="btn"><i class="fa-solid fa-download"></i> Download</a>
@@ -98,9 +97,51 @@
     <div class="news-card-left">
     <p id="1201" class="news-card">1.20.1</p>
     <details>
-    <summary>0.2.6 - Forge</summary>
+    <summary>0.2.7 - Forge</summary>
     <div>
         <a href="../ice_and_fire_delight/spoilers.html" style="color:rgb(229, 66, 66)"><h2>SPOILERS</h2></a>
+    </div>
+    </details>
+    <br>
+    <details>
+    <summary>0.2.6 - Forge</summary>
+    <div>
++added a new food item: a dragon omelet slice (with recipe)<br><br>
+*raw meat from the mod was added to the “forge:raw_meat” tag<br>
+*meat from the mod was added to the “origins:meat” tag<br>
+*pies from the mod were added to both “farmersdelight:pies” tags<br>
+*special food recipes now use dragon omelet slice<br>
+*special food now gives “Nourishment”<br>
+*changed the names of some items<br>
+*rewrote the code for pies (The mod’s pie class now inherits from the Farmer’s Delight pie class)<br>
+*the item code has been rewritten (the parts responsible for triggering effects when consumed and the procedures for hitting a target are now inside the item file itself, rather than in a separate file)<br>
+*essentially, the mod was rewritten almost from scratch<br>
+*effects gained from consuming food/drinks from the mod are now automatically displayed in the tooltip. Previously, this was written manually in the lang file<br>
+*food that can be placed now has a “Placeable” tooltip<br>
+*fire Lily Extract no longer triggers “Fire Aspect” when consumed<br>
+*ice Lily Extract no longer triggers “Ice Aspect” when consumed<br>
+*lightning Lily Extract no longer grants “Lightning Strike” when consumed<br>
+*special Pie no longer grants “Dragon's Flight” when consumed<br>
+*a Special Pie Slice no longer grants “Dragon's Flight” when consumed<br>
+*the Special Cocktail no longer grants “Dragons's Might” when consumed; instead, it now grants “Strength II.”<br>
+*all varieties of cabbage can now be used in the crafting recipe for the Fire Dragon Taco.<br>
+*the Lightning Dragonsteel knife now looks more like other Lightning Dragonsteel tools (at least I tried)<br>
+*food have been rebalanced (some foods now provide weaker versions of their effects instead of the usual ones; the satiety of almost all foods has been increased)<br>
+*drinks have been rebalanced (some drinks now provide weaker versions of their effects instead of the usual ones)<br>
+*the Shiny Scaly Block has been temporarily removed<br>
+*the Phantom Knife has been temporarily removed<br>
+*the Black Dragon Cutting Board has been temporarily removed<br>
+*spices have been temporarily removed<br>
+*mini-pizza and its components have been removed<br>
+*many item IDs have been changed. Items with old IDs in your world will automatically be converted to the new ones; however, if you have a datapack, etc., you’ll need to manually change the IDs there.<br>
+*all tags created by the mod have been moved from the “forge” folder to the “ice_and_fire_delight” folder<br>
+*integration with Farmers Delight 1.3+ has been added<br>
+*the cookbook has been completely removed<br>
+*Patchouli is no longer required<br>
+*hydra loot has been fixed. Hydra meat no longer cooks when the Hydra dies while on fire (which was literally a condition for killing it...), so it’s now possible to obtain raw Hydra meat<br>
+*all effects have been moved to a separate mod library — IaF EffectsLib (Yeah, I’m really bad at coming up with mod names :/)<br>
+*IaF EffectsLib is now required<br>
+*some textures have been updated<br>
     </div>
     </details>
     <br>
